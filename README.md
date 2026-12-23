@@ -34,3 +34,11 @@ All commits and release tags on `main` are cryptographically signed, ensuring en
 ## License Scope
 
 The [MIT License](LICENSE) applies solely to the original NOORTECH-authored files in the four packages above and this repository's root scaffolding (`README.md`, `LICENSE`, `SHA256SUMS`, `.gitignore`, and `.github/workflows/ci.yml`). Each package also carries its own local `LICENSE.md`. This license does not grant rights to any third-party assets, fonts, trademarks, or dependencies added by downstream projects.
+
+---
+
+## الحوكمة والأمان (Governance & Security)
+تُدار هذه المكتبة وفق معايير الحوكمة المفتوحة المعتمدة:
+- [دليل المساهمة (CONTRIBUTING.md)](./CONTRIBUTING.md)
+- [مدونة السلوك (CODE_OF_CONDUCT.md)](./CODE_OF_CONDUCT.md)
+- [سياسة الأمان والإبلاغ الخاص (SECURITY.md)](./SECURITY.md)
