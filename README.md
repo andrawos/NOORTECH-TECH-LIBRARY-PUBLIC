@@ -11,13 +11,13 @@ Open-source, MIT-licensed starter library authored by **NOORTECH**, containing f
 
 ## Integrity Verification
 
-`SHA256SUMS` provides deterministic SHA-256 verification for all **21 deliverable package files** across the four reusable packages listed above (`21/26` tracked repository files). Verify package integrity locally from the repository root:
+`SHA256SUMS` provides deterministic SHA-256 verification for all **21 deliverable package files** across the four reusable packages listed above (`21/32` tracked repository files). Verify package integrity locally from the repository root:
 
 ```bash
 sha256sum -c SHA256SUMS
 ```
 
-### Checksum Coverage & Excluded Root Files (`5/26`)
+### Checksum Coverage & Excluded Root Files (`11/32`)
 
 Five repository-level metadata and infrastructure files are intentionally excluded from `SHA256SUMS`:
 
@@ -29,8 +29,16 @@ Five repository-level metadata and infrastructure files are intentionally exclud
 | `.gitignore` | VCS Config | Local Git ignore rules do not affect packaged runtime assets or distribution payloads. |
 | `.github/workflows/ci.yml` | CI Automation | CI pipeline definitions evolve independently of package assets and are protected by repository branch rulesets and signed commits. |
 
-All commits and release tags on `main` are cryptographically signed, ensuring end-to-end integrity across both checksummed package deliverables (`21/26`) and repository metadata (`5/26`).
+All commits and release tags on `main` are cryptographically signed, ensuring end-to-end integrity across both checksummed package deliverables (`21/32`) and repository metadata (`11/32`).
 
 ## License Scope
 
 The [MIT License](LICENSE) applies solely to the original NOORTECH-authored files in the four packages above and this repository's root scaffolding (`README.md`, `LICENSE`, `SHA256SUMS`, `.gitignore`, and `.github/workflows/ci.yml`). Each package also carries its own local `LICENSE.md`. This license does not grant rights to any third-party assets, fonts, trademarks, or dependencies added by downstream projects.
+
+---
+
+## الحوكمة والأمان (Governance & Security)
+تُدار هذه المكتبة وفق معايير الحوكمة المفتوحة المعتمدة:
+- [دليل المساهمة (CONTRIBUTING.md)](./CONTRIBUTING.md)
+- [مدونة السلوك (CODE_OF_CONDUCT.md)](./CODE_OF_CONDUCT.md)
+- [سياسة الأمان والإبلاغ الخاص (SECURITY.md)](./SECURITY.md)
