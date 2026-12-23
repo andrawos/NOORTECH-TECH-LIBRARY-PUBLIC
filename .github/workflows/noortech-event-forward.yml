@@ -1,6 +1,8 @@
 name: NOORTECH Cross-Repository Event Forwarder
 
 on:
+  pull_request:
+    branches: [main]
   workflow_run:
     workflows:
       - "Public Library CI"
@@ -10,8 +12,29 @@ on:
 permissions: {}
 
 jobs:
+  workflow-lint:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: Download and verify pinned actionlint v1.7.7
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="$RUNNER_TEMP/actionlint_1.7.7_linux_amd64.tar.gz"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-all-errors \
+            "https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz" \
+            -o "$ARCHIVE"
+          echo "023070a287cd8cccd71515fedc843f1985bf96c436b7effaecce67290e7e0757  $ARCHIVE" | sha256sum -c -
+          tar -xzf "$ARCHIVE" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" .github/workflows/noortech-event-forward.yml
+
   forward:
     if: >-
+      github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
@@ -62,7 +85,10 @@ jobs:
           if not isinstance(run, dict):
               reject()
 
-          if run.get("repository", {}).get("full_name") != SOURCE_REPOSITORY:
+          repository = run.get("repository")
+          if not isinstance(repository, dict):
+              reject()
+          if repository.get("full_name") != SOURCE_REPOSITORY:
               reject()
           if run.get("status") != "completed":
               reject()
@@ -88,8 +114,7 @@ jobs:
           if workflow_path != ALLOWED_WORKFLOW:
               reject()
 
-          head_branch = run.get("head_branch")
-          if head_branch != "main":
+          if run.get("head_branch") != "main":
               reject()
 
           source_ref = "refs/heads/main"
