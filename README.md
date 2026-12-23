@@ -11,13 +11,13 @@ Open-source, MIT-licensed starter library authored by **NOORTECH**, containing f
 
 ## Integrity Verification
 
-`SHA256SUMS` provides deterministic SHA-256 verification for all **21 deliverable package files** across the four reusable packages listed above (`21/26` tracked repository files). Verify package integrity locally from the repository root:
+`SHA256SUMS` provides deterministic SHA-256 verification for all **21 deliverable package files** across the four reusable packages listed above (`21/32` tracked repository files). Verify package integrity locally from the repository root:
 
 ```bash
 sha256sum -c SHA256SUMS
 ```
 
-### Checksum Coverage & Excluded Root Files (`5/26`)
+### Checksum Coverage & Excluded Root Files (`11/32`)
 
 Five repository-level metadata and infrastructure files are intentionally excluded from `SHA256SUMS`:
 
@@ -29,7 +29,7 @@ Five repository-level metadata and infrastructure files are intentionally exclud
 | `.gitignore` | VCS Config | Local Git ignore rules do not affect packaged runtime assets or distribution payloads. |
 | `.github/workflows/ci.yml` | CI Automation | CI pipeline definitions evolve independently of package assets and are protected by repository branch rulesets and signed commits. |
 
-All commits and release tags on `main` are cryptographically signed, ensuring end-to-end integrity across both checksummed package deliverables (`21/26`) and repository metadata (`5/26`).
+All commits and release tags on `main` are cryptographically signed, ensuring end-to-end integrity across both checksummed package deliverables (`21/32`) and repository metadata (`11/32`).
 
 ## License Scope
 
