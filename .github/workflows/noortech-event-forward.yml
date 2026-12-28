@@ -3,7 +3,7 @@ name: NOORTECH Cross-Repository Event Forwarder
 on:
   pull_request:
     branches: [main]
-  workflow_run:
+  workflow_run: # zizmor: ignore[dangerous-triggers] Guarded completion-only push forwarding; verified repo, path, main branch, and HMAC.
     workflows:
       - "Public Library CI"
     types:
@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
       - name: Download and verify pinned actionlint v1.7.7
         shell: bash
         run: |
